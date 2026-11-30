@@ -1,0 +1,4 @@
+ACE-Step-1.5/
+.venv/
+*.log
+__pycache__/
