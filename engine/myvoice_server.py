@@ -200,7 +200,9 @@ async def engine(path: str, request: Request):
 
 
 STATIC = {"index.html": "text/html", "manifest.json": "application/manifest+json", "sw.js": "text/javascript",
-          "icon-192.png": "image/png", "icon-512.png": "image/png"}
+          "icon-192.png": "image/png", "icon-512.png": "image/png",
+          "icon-maskable-512.png": "image/png", "apple-touch-icon.png": "image/png", "favicon-32.png": "image/png",
+          "logo.svg": "image/svg+xml", "logo-maskable.svg": "image/svg+xml", "cover.png": "image/png"}
 
 
 @app.get("/")

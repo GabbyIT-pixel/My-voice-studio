@@ -1,5 +1,7 @@
 # MyVoice Studio
 
+![MyVoice Studio: your voice, your song](cover.png)
+
 **Your voice. Your song.** MyVoice Studio is a free music studio for singers and artists. Describe a song and AI makes it with vocals and instruments, or make it yourself with **your own voice**: beat maker, lyrics, guided recording, mixing, and downloads of the full song, the beat only, the vocals only, or stems.
 
 The AI runs on **ACE-Step 1.5**, a free open-source music model (MIT license) that you run yourself, so there is no fee per song.

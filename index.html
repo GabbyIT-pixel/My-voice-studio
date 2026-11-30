@@ -6,7 +6,14 @@
 <title>MyVoice Studio</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1c1721">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="MyVoice Studio: make full songs with your own voice. AI songs, beats, recording, mastering and stems. Free for independent artists.">
+<meta property="og:title" content="MyVoice Studio: your voice, your song">
+<meta property="og:description" content="AI songs, beats, recording, mastering and stems. Free, made for independent artists.">
+<meta property="og:image" content="https://gabbyit-pixel.github.io/My-voice-studio/cover.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -29,8 +36,7 @@ button{cursor:pointer}
 .top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:12px max(4vw,16px);max-width:1240px;margin:auto}
 .brand{display:flex;align-items:center;gap:10px;margin-right:auto}
-.logo{width:34px;height:34px;border-radius:50%;background:var(--rec);display:grid;place-items:center}
-.logo i{width:12px;height:12px;border-radius:50%;background:#fff}
+.logo{width:40px;height:40px;flex:none;display:block}
 .brand b{font-family:Sora;font-size:20px}.brand small{color:var(--mute);display:block;font-size:13px;line-height:1}
 .transport{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:600;display:inline-flex;align-items:center;gap:8px}
@@ -119,7 +125,19 @@ code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:14px}
 <body>
 <header class="top">
   <div class="bar">
-    <div class="brand"><div class="logo"><i></i></div><div><b>MyVoice Studio</b><small>Your voice. Your song.</small></div></div>
+    <div class="brand"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="MyVoice Studio logo"><defs>
+  <linearGradient id="mvBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5A3C"/><stop offset=".48" stop-color="#E6246F"/><stop offset="1" stop-color="#5B33F0"/></linearGradient>
+  <radialGradient id="mvHl" cx=".28" cy=".18" r=".78"><stop offset="0" stop-color="#fff" stop-opacity=".36"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="mvBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#FFE3EE"/></linearGradient>
+  <filter id="mvSh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#3a0a3f" flood-opacity=".33"/></filter>
+ </defs><rect width="512" height="512" rx="116" fill="url(#mvBg)"/><rect width="512" height="512" rx="116" fill="url(#mvHl)"/><g transform="translate(-12 0)"><g filter="url(#mvSh)" fill="url(#mvBar)">
+  <rect x="110" y="131" width="48" height="118" rx="24"/>
+  <rect x="177" y="131" width="48" height="184" rx="24"/>
+  <rect x="244" y="131" width="48" height="250" rx="24"/>
+  <rect x="311" y="131" width="48" height="184" rx="24"/>
+  <rect x="378" y="131" width="48" height="118" rx="24"/>
+ </g>
+ <circle cx="402" cy="86" r="22" fill="#FFC83D" filter="url(#mvSh)"/></g></svg><div><b>MyVoice Studio</b><small>Your voice. Your song.</small></div></div>
     <div class="transport">
       <button class="btn primary" id="playBtn" aria-label="Play">▶ Play</button>
       <label class="check"><input type="checkbox" id="loop" checked> Loop beat</label>
