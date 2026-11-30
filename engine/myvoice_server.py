@@ -210,6 +210,14 @@ async def home():
     return FileResponse(ROOT / "index.html", media_type="text/html")
 
 
+@app.get("/guide/{name}")
+async def guide_file(name: str):
+    kinds = {"MyVoice-Studio-Guide.mp4": "video/mp4", "poster.jpg": "image/jpeg"}
+    if name in kinds and (ROOT / "guide" / name).is_file():
+        return FileResponse(ROOT / "guide" / name, media_type=kinds[name])
+    return _error("Not found.", 404)
+
+
 @app.get("/{name}")
 async def static_file(name: str):
     if name in STATIC and (ROOT / name).is_file():

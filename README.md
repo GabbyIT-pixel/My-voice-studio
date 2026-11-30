@@ -6,6 +6,10 @@
 
 The AI runs on **ACE-Step 1.5**, a free open-source music model (MIT license) that you run yourself, so there is no fee per song.
 
+## How to use (video)
+
+Watch the 2-minute guide with narration and captions: [guide/MyVoice-Studio-Guide.mp4](guide/MyVoice-Studio-Guide.mp4). It is also inside the app under **▶ How to use**.
+
 ## Features
 
 ### AI songs (needs the free AI engine, see below)

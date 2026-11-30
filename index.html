@@ -37,7 +37,7 @@ button{cursor:pointer}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:12px max(4vw,16px);max-width:1240px;margin:auto}
 .brand{display:flex;align-items:center;gap:10px;margin-right:auto}
 .logo{width:40px;height:40px;flex:none;display:block}
-.brand b{font-family:Sora;font-size:20px}.brand small{color:var(--mute);display:block;font-size:13px;line-height:1}
+.brand b{font-family:Sora,Inter,system-ui,sans-serif;font-size:20px}.brand small{color:var(--mute);display:block;font-size:13px;line-height:1}
 .transport{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:600;display:inline-flex;align-items:center;gap:8px}
 .btn:hover{border-color:var(--ink)}
@@ -66,7 +66,7 @@ section[hidden]{display:none}
 canvas.wave{width:100%;height:90px;display:block;border-radius:12px;background:var(--soft)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
 .stat{background:var(--soft);border-radius:14px;padding:12px 14px}
-.stat small{color:var(--mute);font-size:13px;display:block}.stat b{font-family:Sora;font-size:22px}
+.stat small{color:var(--mute);font-size:13px;display:block}.stat b{font-family:Sora,Inter,system-ui,sans-serif;font-size:22px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:600}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -88,7 +88,7 @@ textarea{width:100%;min-height:340px;line-height:1.7;resize:vertical}
 .cell.now{outline:2px solid var(--ink);outline-offset:-2px}
 .prompt{background:var(--ink);color:var(--bg);border-radius:18px;padding:22px;min-height:260px}
 .prompt small{opacity:.7;font-size:13px;text-transform:none}
-.prompt .cur{font-family:Sora;font-size:clamp(20px,2.6vw,28px);line-height:1.35;margin:8px 0 16px;white-space:pre-line}
+.prompt .cur{font-family:Sora,Inter,system-ui,sans-serif;font-size:clamp(20px,2.6vw,28px);line-height:1.35;margin:8px 0 16px;white-space:pre-line}
 .prompt .next{opacity:.65;white-space:pre-line}
 .note{background:var(--vio-soft);border-radius:14px;padding:12px 16px;font-size:15px}
 .note.warn{background:light-dark(#fde8e6,#3b1d20)}
@@ -143,6 +143,7 @@ code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:14px}
       <label class="check"><input type="checkbox" id="loop" checked> Loop beat</label>
       <div class="pos" id="pos" aria-live="off"><b>Stopped</b></div>
       <button class="btn" id="engBtn">○ AI engine off</button>
+      <button class="btn" id="helpBtn">▶ How to use</button>
       <button class="btn" id="installBtn" hidden>⤓ Install app</button>
     </div>
   </div>
@@ -356,6 +357,26 @@ code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:14px}
   <div class="row" style="margin-top:14px"><label class="check"><input type="checkbox" id="masterOn" checked> Master for streaming (−14 LUFS, peaks under −1 dB)</label><label class="check"><input type="checkbox" id="bits24"> 24-bit WAV (studio master)</label></div>
   <p class="muted" id="expStat" aria-live="polite">Files download as WAV, 44.1 kHz. Stems are never mastered, so producers get the raw parts.</p>
 </section>
+<!-- HELP -->
+<section id="help" hidden>
+  <h2>How to use MyVoice Studio</h2>
+  <p class="lead">Watch the 2-minute guide, then follow the steps at the top of the screen. Captions are on, so you can watch without sound.</p>
+  <div class="card" style="padding:0;overflow:hidden"><video id="guideVid" controls playsinline preload="metadata" poster="guide/poster.jpg" style="width:100%;display:block;background:#170D22"><source src="guide/MyVoice-Studio-Guide.mp4" type="video/mp4"></video></div>
+  <div class="card">
+    <h3>The steps in short</h3>
+    <ol style="margin:12px 0 0;padding-left:22px;line-height:1.8">
+      <li><b>Create:</b> describe your song, choose whose voice, then plan it, or make 2 full songs with AI.</li>
+      <li><b>Voice:</b> confirm it is your voice and sing a long note for about 8 seconds.</li>
+      <li><b>Beat:</b> pick a genre, press Play, tap squares to change the rhythm.</li>
+      <li><b>Lyrics:</b> write under labels like [Verse 1] and [Hook].</li>
+      <li><b>Record:</b> headphones on, tap Record, sing along with the words on screen.</li>
+      <li><b>Mix &amp; download:</b> choose your vocal sound and download the full song, beat only, vocals only or stems.</li>
+      <li><b>My songs:</b> play, share, remix, fix a part or split into stems.</li>
+    </ol>
+  </div>
+  <button class="btn primary next" data-go="start">Start making a song →</button>
+</section>
+
 <!-- LIBRARY -->
 <section id="library" hidden>
   <h2>My songs</h2>
@@ -820,7 +841,7 @@ async function loadAudio(){try{const d=await idb();const v=await new Promise(r=>
 
 /* ---------- UI ---------- */
 function marks(){const d={start:!!(S.idea||beatUp.buf),voice:!!voice.chop,beat:true,lyrics:!!(S.lyrics||'').trim(),record:takes.length>0,mix:false};$$('#steps button').forEach(b=>b.classList.toggle('done',d[b.dataset.step]&&b.dataset.step!==curStep))}
-function show(step){if(!['start','voice','beat','lyrics','record','mix','library'].includes(step))step='start';curStep=step;$$('main>section').forEach(s=>s.hidden=s.id!==step);$$('#steps button').forEach(b=>b.setAttribute('aria-current',b.dataset.step===step?'page':'false'));
+function show(step){const gv=document.getElementById('guideVid');if(gv&&step!=='help')gv.pause();if(!['start','voice','beat','lyrics','record','mix','library','help'].includes(step))step='start';curStep=step;$$('main>section').forEach(s=>s.hidden=s.id!==step);$$('#steps button').forEach(b=>b.setAttribute('aria-current',b.dataset.step===step?'page':'false'));
   if(location.hash!=='#'+step)try{history.replaceState(null,'','#'+step)}catch(e){location.hash=step}
   if(step==='beat')$('#loop').checked=true;if(step==='record'){$('#loop').checked=false;renderSecs();prompter(+$('#fromSec').value||0)}marks();window.scrollTo(0,0)}
 function ui(){$('#playBtn').innerHTML=P&&!P.rec?'■ Stop':'▶ Play';$('#playBtn').classList.toggle('rec',!!(P&&!P.rec));$('#recBtn').innerHTML=R?'■ Stop recording':'● Record';if(!P)$('#pos').innerHTML='<b>Stopped</b>'}
@@ -894,6 +915,7 @@ $('#styleSel').addEventListener('change',e=>{S.voiceStyle=e.target.value;saveSet
 ['#beatFile','#beatFile2'].forEach(id=>$(id).addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';onBeat(f)}));
 $('#songFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';onSong(f)});
 $('#tapBtn').addEventListener('click',tap);
+$('#helpBtn').addEventListener('click',()=>{stopPlay();show('help')});
 $('#engBtn').addEventListener('click',()=>{$('#engPanel').hidden=!$('#engPanel').hidden;$('#engUrl').value=S.engineUrl||'';if(!$('#engPanel').hidden)window.scrollTo(0,0)});
 $('#engConnect').addEventListener('click',()=>{S.engineUrl=$('#engUrl').value.trim();saveSettings();engCheck(false)});
 $$('[data-vocal]').forEach(b=>b.addEventListener('click',()=>{S.aiVocal=b.dataset.vocal;saveSettings();renderEng()}));
